@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Explicitly include the app and shared components in Tailwind v4 scanning. */
+@source "./";
+@source "../components";
+@source "../lib";
+
 :root {
   --page: #fffdf8;
   --card: #fffdf8;
