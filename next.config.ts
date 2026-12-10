@@ -2,7 +2,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Generate a static website in the /out directory
+  // GitHub Pages serves static files only.
   output: "export",
 
   // GitHub repository subpath
@@ -10,12 +10,15 @@ const nextConfig: NextConfig = {
     ? "/mukund-portfolio"
     : "",
 
-  // GitHub Pages does not support Next.js image optimisation
+  // GitHub Pages does not support Next.js image optimisation.
   images: {
     unoptimized: true,
   },
 
-  // Preserve your existing Turbopack configuration
+  // Directory URLs resolve on GitHub Pages.
+  trailingSlash: true,
+
+  // Preserve the existing Tailwind CSS Turbopack loader.
   turbopack: {
     rules: {
       "*.css": {

@@ -2,7 +2,7 @@ export const site = {
   name: "Mukund Jadhav",
   role: "Product Designer, AI and mobility",
   location: "Nashik, India",
-  photo: "/mukundJ.png", // e.g. "/mukund.jpg" (put the file in /public)
+  photo: process.env.NODE_ENV === "production" ? "/mukund-portfolio/mukundJ.png" : "/mukundJ.png", // GitHub Pages project-site path
   cv: "/Mukund_Jadhav_CV.pdf", // add this PDF to /public once the final resume is done
   email: "mukundrajput7@gmail.com",
   // Check these two match your live profiles exactly
