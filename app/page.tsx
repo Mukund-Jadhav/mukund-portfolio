@@ -1,129 +1,94 @@
+import Image from "next/image";
 import Link from "next/link";
-import Toolbar from "@/components/Toolbar";
-import StatusPill from "@/components/StatusPill";
-import {
-  site, projects, summary, experience, howIWork, skills, education, certifications, languages,
-} from "@/lib/content";
+import { site, projects, experience, howIWork } from "@/lib/content";
 
-const H2 = ({ id, children }: { id?: string; children: React.ReactNode }) => (
-  <h2 id={id} className="text-[13px] font-semibold uppercase leading-4 tracking-[0.14em] text-accent-dark">{children}</h2>
-);
-
-// Rail on the left (dates, company), content on the right
-const Row = ({ rail, children }: { rail: React.ReactNode; children: React.ReactNode }) => (
-  <div className="role grid gap-1 border-t border-line py-5 first:border-t-0 md:grid-cols-[24%_1fr] md:gap-8">
-    <div className="text-sm text-muted">{rail}</div>
-    <div>{children}</div>
-  </div>
-);
-
-const Section = ({ children }: { children: React.ReactNode }) => <section className="mt-14">{children}</section>;
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return <p className="eyebrow">{children}</p>;
+}
 
 export default function Home() {
   return (
-    <>
-      <Toolbar initials="MJ" />
-      <main className="sheet mx-auto max-w-[1040px] px-5 pb-28 pt-14 md:px-20" id="top">
-        <header className="flex items-start justify-between gap-6">
-          <div>
-            <h1 className="font-display text-[42px] font-extrabold leading-[1.05] tracking-[-0.04em] md:text-[52px] lg:text-[64px]">{site.name}</h1>
-            <p className="mt-2 text-lg text-muted">{site.role}</p>
-            <ul className="mt-4 space-y-0.5 text-sm text-muted">
-              <li>{site.location}</li>
-              <li><a href={`mailto:${site.email}`} className="hover:text-ink">{site.email}</a></li>
-              <li><a href={site.linkedin} target="_blank" rel="noreferrer" className="hover:text-ink">linkedin.com/in/mukundsingh-jadhav-b2892892</a></li>
-              <li><a href={site.behance} target="_blank" rel="noreferrer" className="hover:text-ink">behance.net/Mukundsinghjadhav</a></li>
-            </ul>
-            <div className="web-only mt-5">
-              <StatusPill text="Open to senior product design roles" city="Nashik" />
-            </div>
-          </div>
-          <div className="web-only h-28 w-28 shrink-0 overflow-hidden rounded-2xl bg-inner md:h-36 md:w-36">
-            {site.photo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={site.photo} alt={site.name} className="h-full w-full object-cover" />
-            ) : (
-              <div className="flex h-full items-center justify-center text-2xl font-semibold text-muted">MJ</div>
-            )}
-          </div>
-        </header>
+    <main id="top" className="site-shell">
+      <nav className="site-nav">
+        <Link href="#top" className="wordmark">MJ<span>.</span></Link>
+        <div className="nav-links"><Link href="#work">Work</Link><Link href="#services">Services</Link><Link href="#about">About</Link></div>
+        <a className="nav-contact" href="#contact">Let’s talk <span>↗</span></a>
+      </nav>
 
-        <p className="mt-10 max-w-2xl text-lg leading-snug">{summary}</p>
+      <section className="hero-section">
+        <div className="hero-copy">
+          <Eyebrow>Independent designer · Nashik, India</Eyebrow>
+          <h1>Thoughtful digital experiences.<br /><span>Built to make a difference.</span></h1>
+          <p className="hero-description">I’m {site.name}, a product and website designer working across ecommerce, AI-enabled products and digital experiences. I bring UX thinking, visual craft and hands-on front-end execution together.</p>
+          <div className="hero-actions"><a className="button button-dark" href="#work">Explore selected work <span>↓</span></a><a className="text-link" href="#contact">Start a project ↗</a></div>
+          <div className="hero-meta"><span><i className="availability-dot" /> Available for select projects</span><span>Product design · Websites · AI experiences</span></div>
+        </div>
+        <div className="hero-portrait-wrap">
+          <div className="portrait-frame"><Image src={site.photo} alt={site.name} fill priority sizes="(max-width: 800px) 70vw, 360px" className="portrait-image" /></div>
+          <div className="portrait-note"><span>Currently designing</span><strong>Useful things for real people.</strong></div>
+          <span className="hero-orbit orbit-one" /><span className="hero-orbit orbit-two" />
+        </div>
+      </section>
 
-        <Section>
-          <H2 id="experience">Experience</H2>
-          <div className="mt-4">
-            {experience.map((e) => (
-              <Row key={e.company} rail={<><p>{e.years}</p><p className="mt-1 text-[15px] font-semibold text-ink">{e.company}</p><p>{e.place}</p></>}>
-                <h3 className="font-display text-[19px] font-semibold leading-snug">{e.title}</h3>
-                <ul className="mt-2 space-y-1.5 text-sm text-muted">
-                  {e.bullets.map((b) => <li key={b} className="flex gap-2.5"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink" />{b}</li>)}
-                </ul>
-              </Row>
-            ))}
-          </div>
-        </Section>
+      <section id="services" className="services-section section-block">
+        <div className="section-heading"><Eyebrow>What I can help with</Eyebrow><h2>From the first idea<br />to the finished experience.</h2></div>
+        <div className="service-grid">
+          <article className="service-card service-web">
+            <div className="service-index">01 / WEBSITE DESIGN & DEVELOPMENT</div><div className="service-symbol symbol-web"><span /><span /><span /></div>
+            <h3>Websites that make<br />your business clearer.</h3>
+            <p>Conversion-minded websites and ecommerce experiences designed around your brand, your customers and the way your business works.</p>
+            <ul><li>Shopify storefronts</li><li>Framer websites</li><li>Landing pages & business sites</li><li>Responsive design and implementation</li></ul>
+            <a href="#contact" className="service-link">Discuss a website project <span>↗</span></a>
+          </article>
+          <article className="service-card service-product">
+            <div className="service-index">02 / PRODUCT & UI/UX DESIGN</div><div className="service-symbol symbol-product"><span /><span /><span /><span /></div>
+            <h3>Products people can<br />understand and use.</h3>
+            <p>Clear, considered product experiences for teams building apps, platforms and AI-powered services.</p>
+            <ul><li>Mobile apps & SaaS</li><li>Dashboards and workflows</li><li>AI and conversational interfaces</li><li>Design systems & prototypes</li></ul>
+            <a href="#contact" className="service-link">Discuss a product project <span>↗</span></a>
+          </article>
+        </div>
+      </section>
 
-        <Section>
-          <H2 id="projects">Selected projects</H2>
-          <div className="web-only mt-5 grid gap-6 sm:grid-cols-2">
-            {projects.map((p) => (
-              <Link key={p.slug} href={`/work/${p.slug}`} className="group block">
-                <div className="aspect-[3/2] overflow-hidden rounded-xl bg-inner">
-                  {p.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={p.image} alt={p.short} className="h-full w-full object-cover" />
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-sm text-muted">Add screens</div>
-                  )}
-                </div>
-                <h3 className="mt-3 font-display text-[19px] font-semibold group-hover:underline">{p.short}</h3>
-                <p className="text-sm text-muted">{p.category} &middot; {p.result}</p>
-              </Link>
-            ))}
-          </div>
-          <ul className="paper-only mt-4 space-y-2 text-sm">
-            {projects.map((p) => <li key={p.slug}><span className="font-semibold">{p.short}</span> &mdash; {p.result}</li>)}
-          </ul>
-        </Section>
+      <section id="work" className="work-section section-block">
+        <div className="section-topline"><div><Eyebrow>Selected projects</Eyebrow><h2>A mix of digital products<br />and business experiences.</h2></div><span className="section-count">SELECTED WORK</span></div>
+        <div className="project-grid">
+          {projects.map((project, index) => (
+            <Link key={project.slug} href={"/work/" + project.slug} className="project-card">
+              <div className={"project-visual visual-" + project.slug}>
+                <div className="project-visual-top"><span>{String(index + 1).padStart(2, "0")}</span><span>{project.category}</span></div>
+                <div className="project-artwork"><span className="artwork-label">{project.short}</span><span className="artwork-caption">CASE STUDY</span></div>
+                <div className="visual-footnote">Original project visuals to be added</div>
+              </div>
+              <div className="project-info"><div><h3>{project.short}</h3><p>{project.title}</p></div><span className="project-arrow">↗</span></div>
+              <div className="project-meta"><span>{project.category}</span><span>{project.result}</span></div>
+            </Link>
+          ))}
+        </div>
+        <p className="work-note">Project covers are temporary editorial placeholders, not representations of the original client websites or product screens. Authentic work samples will replace them as they are recovered.</p>
+      </section>
 
-        <Section>
-          <H2>How I work</H2>
-          <div className="mt-4">
-            {howIWork.map((h) => <Row key={h.label} rail={<span className="font-medium text-ink">{h.label}</span>}><p className="text-sm text-muted">{h.text}</p></Row>)}
-          </div>
-        </Section>
+      <section className="approach-section section-block">
+        <div className="approach-intro"><Eyebrow>How I work</Eyebrow><h2>Good design is more<br />than a good-looking screen.</h2></div>
+        <div className="approach-list">{howIWork.map((item, index) => <article className="approach-row" key={item.label}><span className="approach-number">0{index + 1}</span><div><h3>{item.label}</h3><p>{item.text}</p></div></article>)}</div>
+      </section>
 
-        <Section>
-          <H2>Skills</H2>
-          <div className="mt-4">
-            {skills.map((s) => <Row key={s.label} rail={<span className="font-medium text-ink">{s.label}</span>}><p className="text-sm text-muted">{s.text}</p></Row>)}
-          </div>
-        </Section>
+      <section id="about" className="about-section section-block">
+        <div className="about-label"><Eyebrow>A little about me</Eyebrow></div>
+        <div className="about-copy">
+          <h2>I connect design thinking with the details that make a product work.</h2>
+          <p>My experience spans digital product design, ecommerce, web implementation, visual design and publishing production. That mix helps me see both the bigger experience and the practical details needed to ship it.</p>
+          <div className="experience-list">{experience.slice(0, 4).map((item) => <div className="experience-item" key={item.company}><span>{item.years}</span><div><strong>{item.company}</strong><small>{item.title}</small></div></div>)}</div>
+        </div>
+      </section>
 
-        <Section>
-          <H2>Education and certifications</H2>
-          <div className="mt-4">
-            {[...education, ...certifications].map((e) => <Row key={e.title} rail={e.years}><p className="font-medium">{e.title}</p><p className="text-sm text-muted">{e.school}</p></Row>)}
-            <Row rail={<span className="font-medium text-ink">Languages</span>}><p className="text-sm text-muted">{languages}</p></Row>
-          </div>
-        </Section>
-
-        <section id="contact" className="web-only mt-16 border-t border-line pt-12">
-          <h2 className="font-display text-[28px] font-bold tracking-tight">Hiring for a product design role?</h2>
-          <p className="mt-2 text-muted">Email is fastest.</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a href={`mailto:${site.email}`} className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-card hover:bg-ink-hover">Email Mukund</a>
-            <a href={site.linkedin} target="_blank" rel="noreferrer" className="rounded-full border border-line px-6 py-3 text-sm font-semibold hover:bg-inner">LinkedIn</a>
-            <a href={site.behance} target="_blank" rel="noreferrer" className="rounded-full border border-line px-6 py-3 text-sm font-semibold hover:bg-inner">Behance</a>
-          </div>
-        </section>
-
-        <footer className="web-only mt-12 flex justify-between border-t border-line pt-6 text-sm text-muted">
-          <span>&copy; {new Date().getFullYear()} {site.name}</span>
-          <a href="#top" className="hover:text-ink">Back to top</a>
-        </footer>
-      </main>
-    </>
+      <section id="contact" className="contact-section">
+        <Eyebrow>Have something in mind?</Eyebrow><h2>Let’s make your next<br /><span>digital experience count.</span></h2>
+        <p>Tell me what you’re building, what needs to improve, or where you’re stuck. We can take it from there.</p>
+        <div className="contact-actions"><a className="button button-light" href={"mailto:" + site.email + "?subject=Let%27s%20discuss%20a%20project"}>Email me ↗</a><a className="contact-secondary" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><a className="contact-secondary" href={site.behance} target="_blank" rel="noreferrer">Behance ↗</a></div>
+        <div className="contact-bottom"><span>{site.location}</span><a href="#top">Back to top ↑</a></div>
+      </section>
+      <footer className="site-footer"><span>© {new Date().getFullYear()} {site.name}</span><span>Designed with intent. Built with care.</span></footer>
+    </main>
   );
 }
